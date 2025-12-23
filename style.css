@@ -8,8 +8,8 @@
   --color-charcoal: #2C2420;
   --color-text: #3D3330;
   --color-text-light: #6B5B54;
-  --font-serif: 'Noto Serif JP', serif;
-  --font-gothic: 'Zen Kaku Gothic New', sans-serif;
+  --font-serif: "Noto Serif JP", serif;
+  --font-gothic: "Zen Kaku Gothic New", sans-serif;
 }
 
 * {
@@ -30,29 +30,57 @@ body {
   overflow-x: hidden;
 }
 
-/* Hero Section */
+/* =========================
+   Hero Section
+========================= */
 .hero {
   position: relative;
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: 
-    linear-gradient(135deg, rgba(139, 69, 19, 0.85) 0%, rgba(44, 36, 32, 0.9) 100%),
-    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.03)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.02)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.04)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+
+  /* 写真 + 既存テイストのグラデを合成 */
+  background: linear-gradient(
+      135deg,
+      rgba(139, 69, 19, 0.78) 0%,
+      rgba(44, 36, 32, 0.88) 100%
+    ),
+    url("images/hero-tonkatsu.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
   overflow: hidden;
 }
 
 .hero::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: 
-    radial-gradient(ellipse at 20% 80%, rgba(201, 162, 39, 0.15) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 20%, rgba(212, 165, 116, 0.1) 0%, transparent 40%);
+  background: radial-gradient(
+      ellipse at 20% 80%,
+      rgba(201, 162, 39, 0.15) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 80% 20%,
+      rgba(212, 165, 116, 0.1) 0%,
+      transparent 40%
+    );
+  pointer-events: none;
+}
+
+/* 粒状テクスチャ（grain）を上から薄く重ねる */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.03)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.02)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.04)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+  opacity: 0.85; /* 強ければ 0.5〜0.8 に */
   pointer-events: none;
 }
 
@@ -72,6 +100,11 @@ body {
   padding: 2rem;
   max-width: 800px;
   animation: fadeInUp 1s ease-out;
+
+  /* ▼ 追加：薄い背景（読みやすさUP、テイスト維持） */
+  backdrop-filter: blur(2px);
+  background: rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 @keyframes fadeInUp {
@@ -169,7 +202,7 @@ body {
 }
 
 .btn-primary:hover {
-  background: #DAB52F;
+  background: #dab52f;
   transform: translateY(-2px);
   box-shadow: 0 10px 30px rgba(201, 162, 39, 0.3);
 }
@@ -199,9 +232,19 @@ body {
 }
 
 @keyframes bounce {
-  0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
-  40% { transform: translateX(-50%) translateY(-10px); }
-  60% { transform: translateX(-50%) translateY(-5px); }
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  40% {
+    transform: translateX(-50%) translateY(-10px);
+  }
+  60% {
+    transform: translateX(-50%) translateY(-5px);
+  }
 }
 
 .scroll-indicator svg {
@@ -211,7 +254,9 @@ body {
   opacity: 0.6;
 }
 
-/* Section Styles */
+/* =========================
+   Section Styles
+========================= */
 section {
   padding: 5rem 1.5rem;
 }
@@ -237,7 +282,7 @@ section {
 
 .section-label::before,
 .section-label::after {
-  content: '─';
+  content: "─";
   margin: 0 0.5rem;
   opacity: 0.5;
 }
@@ -250,7 +295,9 @@ section {
   letter-spacing: 0.05em;
 }
 
-/* Features Section */
+/* =========================
+   Features Section
+========================= */
 .features {
   background: var(--color-cream);
 }
@@ -272,7 +319,7 @@ section {
 }
 
 .feature-card::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
@@ -323,7 +370,9 @@ section {
   line-height: 1.7;
 }
 
-/* Menu Highlight Section */
+/* =========================
+   Menu Highlight Section
+========================= */
 .menu-highlight {
   background: var(--color-charcoal);
   position: relative;
@@ -331,19 +380,30 @@ section {
 }
 
 .menu-highlight::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: 
-    radial-gradient(ellipse at 0% 50%, rgba(139, 69, 19, 0.3) 0%, transparent 50%),
-    radial-gradient(ellipse at 100% 50%, rgba(201, 162, 39, 0.2) 0%, transparent 50%);
+  background: radial-gradient(
+      ellipse at 0% 50%,
+      rgba(139, 69, 19, 0.3) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 100% 50%,
+      rgba(201, 162, 39, 0.2) 0%,
+      transparent 50%
+    );
 }
 
-.menu-highlight .section-label { color: var(--color-gold); }
-.menu-highlight .section-title { color: var(--color-cream); }
+.menu-highlight .section-label {
+  color: var(--color-gold);
+}
+.menu-highlight .section-title {
+  color: var(--color-cream);
+}
 
 .menu-content {
   position: relative;
@@ -399,7 +459,9 @@ section {
   font-weight: 500;
 }
 
-/* Info Section */
+/* =========================
+   Info Section
+========================= */
 .info-section {
   background: var(--color-warm-white);
 }
@@ -411,7 +473,9 @@ section {
 }
 
 @media (max-width: 768px) {
-  .info-grid { grid-template-columns: 1fr; }
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .info-card {
@@ -438,7 +502,9 @@ section {
   fill: var(--color-primary);
 }
 
-.info-list { list-style: none; }
+.info-list {
+  list-style: none;
+}
 
 .info-list li {
   padding: 0.75rem 0;
@@ -449,7 +515,9 @@ section {
   gap: 1rem;
 }
 
-.info-list li:last-child { border-bottom: none; }
+.info-list li:last-child {
+  border-bottom: none;
+}
 
 .info-label {
   font-weight: 500;
@@ -468,10 +536,16 @@ section {
   transition: color 0.3s ease;
 }
 
-.info-value a:hover { color: var(--color-gold); }
+.info-value a:hover {
+  color: var(--color-gold);
+}
 
-/* Map Section */
-.map-section { background: var(--color-cream); }
+/* =========================
+   Map Section
+========================= */
+.map-section {
+  background: var(--color-cream);
+}
 
 .map-wrapper {
   position: relative;
@@ -504,13 +578,23 @@ section {
   color: var(--color-text);
 }
 
-/* Services Section */
+/* =========================
+   Services Section
+========================= */
 .services {
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--color-primary) 0%,
+    var(--color-primary-dark) 100%
+  );
 }
 
-.services .section-label { color: var(--color-gold); }
-.services .section-title { color: var(--color-cream); }
+.services .section-label {
+  color: var(--color-gold);
+}
+.services .section-title {
+  color: var(--color-cream);
+}
 
 .services-grid {
   display: grid;
@@ -545,7 +629,9 @@ section {
   fill: var(--color-gold);
 }
 
-/* Instagram Section */
+/* =========================
+   Instagram Section
+========================= */
 .instagram-section {
   background: var(--color-warm-white);
   text-align: center;
@@ -564,7 +650,7 @@ section {
   align-items: center;
   gap: 0.75rem;
   padding: 1.25rem 2.5rem;
-  background: linear-gradient(135deg, #833AB4, #FD1D1D, #F77737);
+  background: linear-gradient(135deg, #833ab4, #fd1d1d, #f77737);
   color: white;
   text-decoration: none;
   font-weight: 500;
@@ -583,7 +669,9 @@ section {
   fill: white;
 }
 
-/* CTA Section */
+/* =========================
+   CTA Section
+========================= */
 .cta-section {
   background: var(--color-charcoal);
   text-align: center;
@@ -592,7 +680,7 @@ section {
 }
 
 .cta-section::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 50%;
   left: 50%;
@@ -632,7 +720,9 @@ section {
   transition: all 0.3s ease;
 }
 
-.cta-phone:hover { color: #DAB52F; }
+.cta-phone:hover {
+  color: #dab52f;
+}
 
 .cta-phone svg {
   width: 32px;
@@ -647,9 +737,11 @@ section {
   gap: 1rem;
 }
 
-/* Footer */
+/* =========================
+   Footer
+========================= */
 footer {
-  background: #1A1614;
+  background: #1a1614;
   padding: 3rem 1.5rem;
   text-align: center;
 }
@@ -674,7 +766,9 @@ footer {
   font-size: 0.8rem;
 }
 
-/* Animations on scroll */
+/* =========================
+   Animations on scroll
+========================= */
 .fade-in {
   opacity: 0;
   transform: translateY(20px);
@@ -686,29 +780,42 @@ footer {
   transform: translateY(0);
 }
 
-/* Responsive adjustments */
+/* =========================
+   Responsive adjustments
+========================= */
 @media (max-width: 600px) {
-  section { padding: 3.5rem 1rem; }
+  section {
+    padding: 3.5rem 1rem;
+  }
 
   .hero-info {
     flex-direction: column;
     gap: 0.75rem;
   }
 
-  .hero-cta { flex-direction: column; }
+  .hero-cta {
+    flex-direction: column;
+  }
 
   .btn {
     width: 100%;
     justify-content: center;
   }
 
-  .feature-card { padding: 2rem 1.5rem; }
-  .info-card { padding: 1.5rem; }
+  .feature-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .info-card {
+    padding: 1.5rem;
+  }
 
   .info-list li {
     flex-direction: column;
     gap: 0.25rem;
   }
 
-  .info-value { text-align: left; }
+  .info-value {
+    text-align: left;
+  }
 }
